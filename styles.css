@@ -40,14 +40,6 @@
   text-align: center;
 }
 
-/* Side by side, the label tops its pane like the turn line tops the board's.
-   (Playset's own rule for this sits in a cascade layer, so the margin above wins without this.) */
-@media (min-width: 960px) {
-  .ps-panes > .ps-pane > .pool-label:first-child {
-    margin-top: 0;
-  }
-}
-
 .row {
   display: flex;
   gap: 6px;
