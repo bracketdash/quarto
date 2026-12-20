@@ -1,0 +1,194 @@
+/* Quarto Helper: only what's particular to this app.
+   The frame and colors come from Playset (playset.css). */
+
+.ps-container {
+  user-select: none;
+}
+
+/* What to do next, or the best move: two lines kept free so the page doesn't jump. */
+.hint {
+  margin: var(--ps-space-3) 6px 0;
+  min-height: 2.8em;
+  text-align: center;
+}
+
+/* ---------- board and pool ---------- */
+
+.board,
+.pool {
+  border-radius: var(--ps-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 10px;
+  width: fit-content;
+}
+
+.board {
+  background: var(--ps-wood-edge);
+}
+
+.pool {
+  background: var(--ps-surface-2);
+  border: 1px solid var(--ps-line);
+}
+
+.pool-label {
+  display: block;
+  margin: var(--ps-space-5) 0 var(--ps-space-2);
+  text-align: center;
+}
+
+/* Side by side, the label tops its pane like the turn line tops the board's.
+   (Playset's own rule for this sits in a cascade layer, so the margin above wins without this.) */
+@media (min-width: 960px) {
+  .ps-panes > .ps-pane > .pool-label:first-child {
+    margin-top: 0;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+.row button {
+  border-radius: var(--ps-radius);
+  height: 60px;
+  position: relative;
+  transition: background-color var(--ps-ease), box-shadow var(--ps-ease);
+  width: 60px;
+}
+
+.pool .row button {
+  height: 56px;
+  width: 56px;
+}
+
+/* A board square: a shallow round hollow in the wood. */
+.board .row button {
+  background: var(--ps-wood);
+}
+
+.board .row .empty::before {
+  border-radius: 50%;
+  box-shadow: inset 0 2px 3px rgb(74 58 34 / 0.22);
+  content: "";
+  inset: 8px;
+  position: absolute;
+}
+
+.mode-placing .board .row .empty {
+  cursor: pointer;
+}
+
+.mode-placing .board .row .empty:hover {
+  background: color-mix(in srgb, var(--ps-wood-edge) 35%, var(--ps-wood));
+}
+
+/* A piece already played leaves an empty spot in the pool. */
+.pool .row .empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ps-line);
+}
+
+/* ---------- pieces: big or little, lime or orange, solid or hollow, square or round ---------- */
+
+.row button:not(.empty) {
+  cursor: pointer;
+}
+
+.row button:not(.empty)::after {
+  border: 4px solid;
+  content: "";
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.little::after {
+  border-radius: 4px;
+  height: 26px;
+  width: 26px;
+}
+
+.big::after {
+  border-radius: 6px;
+  height: 42px;
+  width: 42px;
+}
+
+.lime::after {
+  background: var(--ps-piece-lime);
+  border-color: var(--ps-piece-lime) !important;
+}
+
+.orange::after {
+  background: var(--ps-piece-orange);
+  border-color: var(--ps-piece-orange) !important;
+}
+
+.circle::after {
+  border-radius: 50% !important;
+}
+
+.hollow::after {
+  background: transparent !important;
+}
+
+.pool .row button:not(.empty):hover {
+  background: var(--ps-surface-3);
+}
+
+/* The piece in hand. */
+.pool .row .selected,
+.pool .row .selected:hover {
+  background: var(--ps-warning-soft);
+  box-shadow: inset 0 0 0 2px var(--ps-warning);
+}
+
+/* The AI's suggestion: a piece to hand over, or a square to place on. */
+.row .suggested,
+.mode-placing .board .row .empty.suggested {
+  box-shadow: inset 0 0 0 3px var(--ps-accent);
+}
+
+.pool .row .suggested {
+  background: var(--ps-accent-soft);
+}
+
+.mode-placing .board .row .empty.suggested {
+  background: color-mix(in srgb, var(--ps-accent) 22%, var(--ps-wood));
+}
+
+/* The winning four: a green ring, with the other pieces faded. */
+.board .row .is-won {
+  box-shadow: inset 0 0 0 3px var(--ps-success);
+}
+
+.board .row .dim::after {
+  opacity: 0.45;
+}
+
+/* ---------- editing the board ---------- */
+
+.editing .board {
+  outline: 2px dashed var(--ps-accent);
+  outline-offset: 5px;
+}
+
+.editing .board .row button {
+  cursor: pointer;
+}
+
+/* ---------- tools ---------- */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin-top: var(--ps-space-4);
+}

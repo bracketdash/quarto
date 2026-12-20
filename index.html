@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quarto Helper</title>
+    <meta name="description" content="Play Quarto, or set up a game in progress, and see the best piece to give and the best square for it: MinnieMax looks ahead to find them, or plays either side." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Quarto Helper</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How to play Quarto</h2>
+            <p>Quarto is a game where you choose the piece your opponent has to play. Nobody owns any pieces, so every piece can help or hurt either player.</p>
+            <h3>The board</h3>
+            <p>The board is a 4 × 4 grid. It starts empty, with all 16 pieces off to the side. No two pieces are the same. Each one has four traits: big or little, lime or orange, solid or hollow, and square or circle.</p>
+            <h3>How a turn works</h3>
+            <ol>
+              <li>Player 1 picks a piece and hands it to Player 2.</li>
+              <li>Player 2 puts that piece on any empty square.</li>
+              <li>Then Player 2 picks a piece for Player 1 to place, and so on.</li>
+            </ol>
+            <p>So after the first pick, every turn is two steps: place the piece you were given, then choose the next piece for your opponent.</p>
+            <h3>Winning</h3>
+            <p>You win by placing a piece that makes a <b>Quarto</b>: four pieces in a row, across, down or diagonally, that all share at least one trait. Four big pieces count, or four circles, even if they differ in every other way. If the board fills up with no Quarto, the game is a draw.</p>
+            <h3>Tips</h3>
+            <ul>
+              <li>Before you hand over a piece, check every line with three pieces in it. Don't give a piece that finishes one.</li>
+              <li>Late in the game, every piece left can be dangerous. Place pieces so that at least one safe piece remains for you to give.</li>
+              <li>Think of each piece as four traits, not one. It's easy to spot four lime pieces and miss four hollow ones.</li>
+            </ul>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes mode-selecting">
+        <div class="ps-pane">
+          <p class="ps-turn" id="status" aria-live="polite"></p>
+          <div class="board">
+            <div class="row">
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+              <button type="button" class="ps-plain empty"></button>
+            </div>
+          </div>
+          <p class="hint ps-hint" id="hint"></p>
+        </div>
+        <div class="ps-pane ps-pane--middle">
+          <span class="ps-label pool-label">Pieces left</span>
+          <div class="pool">
+            <div class="row">
+              <button type="button" class="ps-plain little lime hollow square"></button>
+              <button type="button" class="ps-plain little lime solid circle"></button>
+              <button type="button" class="ps-plain little orange hollow square"></button>
+              <button type="button" class="ps-plain little orange solid circle"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="ps-plain little lime solid square"></button>
+              <button type="button" class="ps-plain little lime hollow circle"></button>
+              <button type="button" class="ps-plain little orange solid square"></button>
+              <button type="button" class="ps-plain little orange hollow circle"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="ps-plain big lime hollow square"></button>
+              <button type="button" class="ps-plain big lime solid circle"></button>
+              <button type="button" class="ps-plain big orange hollow square"></button>
+              <button type="button" class="ps-plain big orange solid circle"></button>
+            </div>
+            <div class="row">
+              <button type="button" class="ps-plain big lime solid square"></button>
+              <button type="button" class="ps-plain big lime hollow circle"></button>
+              <button type="button" class="ps-plain big orange solid square"></button>
+              <button type="button" class="ps-plain big orange hollow circle"></button>
+            </div>
+          </div>
+          <div class="tools">
+            <button type="button" id="switch-turn"></button>
+            <button type="button" id="edit">Edit board</button>
+            <button type="button" id="clear" hidden>Clear board</button>
+          </div>
+          <div class="minniemax"></div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/minnie-max@7/minnie-max.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/minnie-max@7/minnie-max-controls.js"></script>
+    <script src="quarto.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
