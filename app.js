@@ -53,6 +53,7 @@ function render(minnie) {
     el.classList.toggle("suggested", !!best && best[0] === "board" && best[1] === r && best[2] === c);
     let label = `${code === "e" ? "Empty" : Q.pieceName(code)}, row ${r + 1}, column ${c + 1}`;
     if (editing && code !== "e") label += ", tap to take it off";
+    if (el.classList.contains("suggested")) label += ", best move";
     el.setAttribute("aria-label", label);
   }));
 
@@ -66,7 +67,7 @@ function render(minnie) {
     // A piece on the board leaves an empty spot that can't be picked; the keyboard skips it.
     // Once the game is over, no piece can be picked, unless the board is being edited.
     el.disabled = onBoard || (over && !editing);
-    el.setAttribute("aria-label", Q.pieceName(code));
+    el.setAttribute("aria-label", Q.pieceName(code) + (onBoard ? ", on the board" : el.classList.contains("suggested") ? ", best move" : ""));
     el.setAttribute("aria-pressed", String(inHand));
   }));
 
@@ -102,9 +103,10 @@ function hintText(minnie, state, over, aiTurn) {
       : (watching ? "MinnieMax is choosing a piece to give…" : "MinnieMax is choosing a piece to give you…");
   }
   const advice = minnie.shouldShowBestMove(); // "Highlight best move" is on, and it's a person's step
+  const tip = (text) => (!advice ? "" : scores ? text : " Thinking…"); // nothing is ringed until the scores are in
   return state.selectedPiece
-    ? "Now tap a square to place it." + (advice ? " The ringed square is the best spot." : "")
-    : "Tap the piece you've been given (or are giving)." + (advice ? " The ringed piece is the best one to hand over." : "");
+    ? "Now tap a square to place it." + tip(" The ringed square is the best spot.")
+    : "Tap the piece you've been given (or are giving)." + tip(" The ringed piece is the best one to hand over.");
 }
 
 /* ---------- thinking ---------- */
@@ -191,6 +193,7 @@ function stopEditing(minnie) {
   const same = board.flat().join() === state.board.flat().join() && sameSpot(next.selectedPiece, state.selectedPiece);
   if (!same) minnie.pushState(next, Q.playerFor(next));
   else if (flip !== !!state.flip) minnie.replaceState(next, Q.playerFor(next));
+  else if (minnie.isAiTurn()) minnie.replaceState(next, Q.playerFor(next)); // nothing changed, but MinnieMax was given this side meanwhile
   else think(minnie); // nothing changed: just show the advice again
 }
 
@@ -198,6 +201,7 @@ new MinnieMax({
   el: document.querySelector(".minniemax"),
   localStorageKey: STORAGE_KEY,
   ...Q.config, // the rules, and isValidState: a save from an older or broken copy keeps only the steps that make sense
+  isGameOver: ({ state }) => !!editing || Q.isGameOver({ state }), // MinnieMax waits while the board is being edited
   onChange: ({ minnie }) => {
     // Undo and New Game drop an unfinished edit; a new choice in the control bar keeps it.
     if (editing && (minnie.history.length !== editing.length || minnie.getState() !== editing.top)) editing = null;
