@@ -4,7 +4,7 @@
 2. Play the game as normal: tap a piece from the pieces left to hand it over, then tap a square on the board to place it. Player 1 gives the first piece. The line above the board says whose step it is, giving or placing, and who won; the winning four are ringed in green. The piece placed last is on a yellow square.
 3. See the best move: the ringed piece is the best one to hand over, and once a piece is picked, the ringed square is the best place for it. Tapped the wrong piece? Tap the right one before it's placed.
 4. To match a game already in progress, tap Edit board, tap a piece and then a square to place it (tap a placed piece to take it off), leave the piece that's been given picked, then tap Done. Switch whose turn it is at any time and undo moves (on a phone, with the arrow beside whose turn it is).
-5. Or play against MinnieMax: the control bar has a row for each player: P1 for Player 1 (who gives the first piece) and P2 for Player 2. Choose Low, Mid or High in one row and MinnieMax plays that side by itself, thinking that hard; Manual, the default, is you. *Highlight best move*, under the rows, shows you the best move on your turns; untick it to play on your own. Choose an effort in both rows to watch MinnieMax play itself.
+5. Or play against MinnieMax: the control bar has a row for each player: P1 for Player 1 (who gives the first piece) and P2 for Player 2. Choose Low, Mid or High in one row and MinnieMax plays that side by itself, thinking that hard; Manual, the default, is you. The best move always shows on your turns (*Highlight best move*, under the rows, stays on): this is for finding good moves, not a replacement for the real game. Choose an effort in both rows to watch MinnieMax play itself.
 
 ## How it works
 
