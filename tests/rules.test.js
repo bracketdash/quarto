@@ -198,6 +198,9 @@ const best = (state, player, movesAhead = 4) => new MinnieMax({ ...rules, maxMov
       }
     }
     eq("the piece placed last is found in random games", wrong, 0);
+    const placed = G.getNextState({ state: { ...G.config.initialState, selectedPiece: [0, 0] }, player: 2, move: ["board", 1, 2] });
+    const [one, two] = [[0, 1], [0, 2]].map((p) => ({ state: { ...placed.state, selectedPiece: p }, player: 1 }));
+    eq("it stays marked when another piece is given instead", G.lastPlaced([{ state: { ...G.config.initialState, selectedPiece: [0, 0] }, player: 2 }, placed, one, two]), [1, 2]);
     eq("none in a new game", G.lastPlaced([{ state: G.config.initialState, player: 1 }]), null);
   }
 

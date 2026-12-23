@@ -130,9 +130,13 @@
    * piece and giving the next one are both one player's turn, so it stays marked for the other player.
    */
   const lastPlaced = (history) => {
-    for (let i = history.length - 1; i > 0; i--) {
+    let end = history.length - 1;
+    // A step that only gives another piece instead isn't a move: the last one is further back.
+    const swapped = (a, b) => a.selectedPiece && b.selectedPiece && a.board.join() === b.board.join();
+    while (end > 0 && swapped(history[end - 1].state, history[end].state)) end--;
+    for (let i = end; i > 0; i--) {
       const { state, player } = history[i - 1], now = history[i].state;
-      if (player !== history[history.length - 2].player) return null;
+      if (player !== history[end - 1].player) return null;
       const move = getMoves({ state }).find((m) => {
         const next = getNextState({ state, player, move: m }).state;
         return next.board.join() === now.board.join() && String(next.selectedPiece) === String(now.selectedPiece);
