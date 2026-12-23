@@ -5,6 +5,7 @@ const TRAITS = ["big", "circle", "empty", "hollow", "lime", "little", "orange", 
 const container = document.querySelector(".ps-container");
 const statusEl = document.getElementById("status");
 const hintEl = document.getElementById("hint");
+const undoEl = document.getElementById("undo");
 const turnEl = document.getElementById("switch-turn");
 const editEl = document.getElementById("edit");
 const clearEl = document.getElementById("clear");
@@ -45,15 +46,20 @@ function render(minnie) {
   const best = !minnie.editing && !over && scores ? scores[0].move : null;
   const used = state.board.flat();
 
+  const last = minnie.editing ? null : Q.lastPlaced(minnie.history);
+
   squares.forEach((row, r) => row.forEach((el, c) => {
     const code = state.board[r][c];
     drawPiece(el, code);
+    const isLast = sameSpot(last, [r, c]);
+    el.classList.toggle("last", isLast);
     el.classList.toggle("is-won", won.has(r + "," + c));
     el.classList.toggle("dim", over && lines.length > 0 && code !== "e" && !won.has(r + "," + c));
     el.classList.toggle("suggested", !!best && best[0] === "board" && best[1] === r && best[2] === c);
     let label = `${code === "e" ? "Empty" : Q.pieceName(code)}, row ${r + 1}, column ${c + 1}`;
     if (minnie.editing && code !== "e") label += ", tap to take it off";
     if (el.classList.contains("suggested")) label += ", best move";
+    if (isLast) label += ", placed last";
     el.setAttribute("aria-label", label);
   }));
 
@@ -84,6 +90,7 @@ function render(minnie) {
   else statusEl.textContent = `Player ${player} to ${state.selectedPiece ? "place the piece" : "give a piece"}`;
 
   hintEl.textContent = hintText(minnie, state, over, aiTurn);
+  undoEl.disabled = !minnie.canUndo();
   turnEl.textContent = `Player ${3 - player}'s turn instead`;
   turnEl.disabled = aiTurn;
   editEl.textContent = minnie.editing ? "Done" : "Edit board";
@@ -213,6 +220,7 @@ new MinnieMax({
       if (minnie.editing) editPool(minnie, r, c);
       else give(minnie, r, c);
     });
+    undoEl.addEventListener("click", () => minnie.undo());
     turnEl.addEventListener("click", () => switchTurn(minnie));
     editEl.addEventListener("click", () => (minnie.editing ? stopEditing(minnie) : startEditing(minnie)));
     clearEl.addEventListener("click", () => {

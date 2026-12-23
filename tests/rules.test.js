@@ -179,5 +179,27 @@ const best = (state, player, movesAhead = 4) => new MinnieMax({ ...rules, maxMov
   const given = codeOf(g[0].move);
   check("never gives away a winning piece", given[0] === "l");
   check("knows that giving a tall piece loses", g.filter((m) => codeOf(m.move)[0] === "b").every((m) => m.score < 0));
+  {
+    /* ---------- the piece placed last, marked on the board ---------- */
+    const G = require("../quarto.js");
+    let wrong = 0;
+    for (let g = 0; g < 30; g++) {
+      const history = [{ state: G.initialState, player: 1 }];
+      if (typeof G.initialState === "function") history[0].state = G.initialState();
+      let placed = null, by = 0;
+      for (let k = 0; k < 40; k++) {
+        const { state, player } = history[history.length - 1], moves = G.isGameOver({ state }) ? [] : G.getMoves({ state, player });
+        if (!moves.length) break;
+        const m = moves[Math.floor(Math.random() * moves.length)];
+        if (m[0] === "board") { placed = [m[1], m[2]]; by = player; }
+        history.push(G.getNextState({ state, player, move: m }));
+        // It stays marked while its player gives the next piece, and until the other one places it.
+        if (JSON.stringify(G.lastPlaced(history)) !== JSON.stringify(by === player ? placed : null)) wrong++;
+      }
+    }
+    eq("the piece placed last is found in random games", wrong, 0);
+    eq("none in a new game", G.lastPlaced([{ state: G.config.initialState, player: 1 }]), null);
+  }
+
   done();
 })();
