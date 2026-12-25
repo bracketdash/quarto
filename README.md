@@ -1,4 +1,4 @@
-# Quarto Helper
+# Quarto Trainer
 
 1. Go here: https://bracketdash.github.io/quarto/
 2. Play the game as normal: tap a piece from the pieces left to hand it over, then tap a square on the board to place it. Player 1 gives the first piece. The line above the board says whose step it is, giving or placing, and who won; the winning four are ringed in green. The piece placed last is on a yellow square.

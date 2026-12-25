@@ -1,4 +1,4 @@
-// Quarto Helper rule checks. Run with: npm test, or node tests/rules.test.js
+// Quarto Trainer rule checks. Run with: npm test, or node tests/rules.test.js
 const Q = require("../quarto.js");
 const game = Q.config;
 const { hasQuarto } = Q;

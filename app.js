@@ -1,5 +1,5 @@
 const Q = window.Quarto;
-const STORAGE_KEY = "quartohelper";
+const STORAGE_KEY = "quarto";
 const TRAITS = ["big", "circle", "empty", "hollow", "lime", "little", "orange", "solid", "square"];
 
 const container = document.querySelector(".ps-container");
@@ -199,7 +199,7 @@ function stopEditing(minnie) {
 new MinnieMax({
   el: document.querySelector(".minniemax"),
   localStorageKey: STORAGE_KEY,
-  forceHighlight: "This helper is for finding good moves. It isn't a replacement for Quarto, so the best move always shows. To play without it, get the real game.",
+  forceHighlight: "This trainer is for finding good moves. It isn't a replacement for Quarto, so the best move always shows. To play without it, get the real game.",
   ...Q.config, // the rules, and isValidState: a save from an older or broken copy keeps only the steps that make sense
   onChange: ({ minnie }) => think(minnie),
   onReady: ({ minnie }) => {
