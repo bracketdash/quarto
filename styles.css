@@ -207,3 +207,20 @@
     display: none;
   }
 }
+
+/* On a phone the pieces left go eight across, so they're all on the screen with the board. */
+@media (max-width: 959px) {
+  .pool {
+    --spot: min(38px, calc((100vw - 64px) / 8));
+    display: grid;
+    gap: 5px 3px;
+    grid-template-columns: auto auto;
+    padding: 6px;
+  }
+  .pool .row { gap: 3px; }
+  .pool .row button { border-radius: var(--ps-radius-sm); height: calc(var(--spot) + 6px); width: var(--spot); }
+  .pool .row button:not(.empty)::after { border-width: 3px; }
+  .pool .little::after { height: 18px; width: 18px; }
+  .pool .big::after { height: 29px; width: 29px; }
+  .pool-label { margin-top: var(--ps-space-4); }
+}
