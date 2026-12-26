@@ -119,10 +119,7 @@ function hintText(minnie, state, over, aiTurn) {
 /* ---------- thinking ---------- */
 
 function think(minnie) {
-  scores = null;
-  render(minnie);
-  minnie.getSuggestions().then((moves) => {
-    if (!moves) return; // nothing to show, or the board has changed since
+  minnie.suggest((moves) => { // at once with none, then again with some to show
     scores = moves;
     render(minnie);
   });
